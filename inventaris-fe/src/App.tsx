@@ -1,3 +1,4 @@
+import ChatbotWidget from "./ChatbotWidget";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "./api";
@@ -334,7 +335,8 @@ function App() {
           </tbody>
         </table>
       </section>
-    </div>
+    <ChatbotWidget />
+      </div>
   );
 }
 

@@ -1,6 +1,6 @@
 import type { Category, Product, ProductInput } from "./types";
 
-const BASE_URL = "https://inventaris-backend.vercel.app";
+const BASE_URL = import.meta.env.VITE_API_URL || "https://inventaris-backend.vercel.app";
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -61,3 +61,16 @@ export const api = {
   deleteProduct: (id: string) =>
     request<void>(`/products/${id}`, { method: "DELETE" }),
 };
+
+
+export interface ChatbotResponse {
+  success: boolean;
+  reply: string;
+}
+
+export async function sendChatMessage(message: string) {
+  return request<ChatbotResponse>("/chatbot", {
+    method: "POST",
+    body: JSON.stringify({ message }),
+  });
+}
