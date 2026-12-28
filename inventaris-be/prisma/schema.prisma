@@ -30,5 +30,7 @@ model Product {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  @@index([categoryId, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
   @@map("products")
 }

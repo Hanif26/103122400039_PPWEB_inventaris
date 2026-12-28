@@ -10,8 +10,31 @@ export class ProductsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async findAll(query: QueryProductDto) {
-    const products = await this.prisma.product.findMany({
+    let lowStockIds: string[] | undefined;
+
+    if (query.lowStock) {
+      const rows = await this.prisma.$queryRaw<{ id: string }[]>`
+        SELECT id
+        FROM products
+        WHERE stock <= "minStock"
+      `;
+
+      lowStockIds = rows.map((row) => row.id);
+
+      if (lowStockIds.length === 0) {
+        return [];
+      }
+    }
+
+    const pagination =
+      query.page !== undefined || query.limit !== undefined;
+
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+
+    return this.prisma.product.findMany({
       where: {
+        id: lowStockIds ? { in: lowStockIds } : undefined,
         categoryId: query.categoryId,
         name: query.search
           ? { contains: query.search, mode: 'insensitive' }
@@ -19,10 +42,13 @@ export class ProductsService {
       },
       include: { category: true },
       orderBy: { createdAt: 'desc' },
+      ...(pagination
+        ? {
+            skip: (page - 1) * limit,
+            take: limit,
+          }
+        : {}),
     });
-    return query.lowStock
-      ? products.filter((p) => p.stock <= p.minStock)
-      : products;
   }
 
   async findOne(id: string) {
@@ -30,9 +56,11 @@ export class ProductsService {
       where: { id },
       include: { category: true },
     });
+
     if (!product) {
       throw new NotFoundException(`Produk dengan id ${id} tidak ditemukan`);
     }
+
     return product;
   }
 
