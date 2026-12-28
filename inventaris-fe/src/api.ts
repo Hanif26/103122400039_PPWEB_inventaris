@@ -1,6 +1,6 @@
 import type { Category, Product, ProductInput } from "./types";
 
-const BASE_URL = "http://localhost:3001";
+const BASE_URL = "https://inventaris-backend.vercel.app";
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
