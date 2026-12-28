@@ -274,3 +274,29 @@ td {
     height: min(460px, calc(100vh - 90px));
   }
 }
+
+
+/* Sapaan dan sentuhan visual tambahan */
+.store-welcome {
+  margin: 6px 0 20px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+button {
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+tr {
+  transition: background-color 0.2s ease;
+}
+
+tr:hover {
+  background-color: #f8fafc;
+}

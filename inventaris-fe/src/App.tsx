@@ -136,6 +136,7 @@ function App() {
   return (
     <div className="container">
       <h1>Inventaris Toko</h1>
+      <p className="store-welcome">Halo, selamat datang di Toko Gugeel!</p>
 
       {error && (
         <div className="error">
